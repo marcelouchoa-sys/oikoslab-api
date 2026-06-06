@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Sleep -Seconds 4; Invoke-WebRequest -Uri \"http://localhost:8000/\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Receive-Job *)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:8000/docs\" -UseBasicParsing | Select-Object StatusCode; Invoke-WebRequest -Uri \"http://localhost:8000/islmbp/equilibrio\" -Method POST -ContentType \"application/json\" -Body \"{}\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Get-Job *)"
+    ]
+  }
+}
